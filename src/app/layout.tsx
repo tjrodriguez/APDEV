@@ -14,7 +14,7 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name — Portfolio",
+  title: "Terrence Rodriguez — Portfolio",
   description: "Portfolio — projects, skills, and what I'm currently learning.",
 };
 

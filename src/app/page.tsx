@@ -1,46 +1,19 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PORTFOLIO_CONTENT } from "@/content";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { Projects } from "@/components/Projects";
 import { SocialLinks } from "@/components/SocialLinks";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function Home() {
   const { person, hero, learning } = PORTFOLIO_CONTENT;
 
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-
       <main id="main">
-        <section className="hero" id="top">
+        <section className="hero">
           <div className="container">
             <div className="hero-panel">
-              <header className="panel-header" aria-label="Header">
-                <a className="brand" href="#top" aria-label="Homepage">
-                  <span className="brand-script">{hero.brand || "Portfolio"}</span>
-                </a>
-
-                <nav className="panel-nav" aria-label="Primary">
-                  <a className="nav-link is-active" href="#top">
-                    About
-                  </a>
-                  <a className="nav-link" href="#projects">
-                    Portfolio
-                  </a>
-                  <a className="nav-link" href="#contact">
-                    Contact
-                  </a>
-                </nav>
-
-                <div className="panel-actions">
-                  <ThemeToggle />
-                  <a className="button button-outline" href={person.resumeUrl || "#"} target="_blank" rel="noopener">
-                    Get Started
-                  </a>
-                </div>
-              </header>
+              <SiteHeader active="about" brand={hero.brand} resumeUrl={person.resumeUrl} />
 
               <div className="hero-inner">
                 <div className="hero-copy">
@@ -57,9 +30,9 @@ export default function Home() {
                     <a className="button" href={`mailto:${person.email}`}>
                       Hire Me
                     </a>
-                    <a className="button button-ghost" href="#projects">
+                    <Link className="button button-ghost" href="/portfolio">
                       Portfolio
-                    </a>
+                    </Link>
                   </div>
 
                   <dl className="meta meta-inline" aria-label="Quick info">
@@ -93,8 +66,6 @@ export default function Home() {
           </div>
         </section>
 
-        <Projects />
-
         <section className="section" id="learning">
           <div className="container">
             <header className="section-header">
@@ -123,29 +94,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="contact">
-          <div className="container">
-            <header className="section-header">
-              <h2>Contact</h2>
-              <p>Open to opportunities, collaboration, and feedback.</p>
-            </header>
-
-            <div className="contact">
-              <div className="panel">
-                <h3>Message</h3>
-                <p>
-                  The fastest way to reach me is email. <a href={`mailto:${person.email}`}>{person.email}</a>
-                </p>
-              </div>
-
-              <div className="panel">
-                <h3>Location &amp; availability</h3>
-                <p>{person.availability}</p>
-                <p className="muted">{person.timezone ? `Timezone: ${person.timezone}` : ""}</p>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">

@@ -8,14 +8,15 @@ function getSystemTheme(): "light" | "dark" {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "dark";
+    const stored = window.localStorage.getItem("theme") as "light" | "dark" | null;
+    return stored || getSystemTheme();
+  });
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("theme") as "light" | "dark" | null;
-    const initial = stored || getSystemTheme();
-    setTheme(initial);
-    document.documentElement.dataset.theme = initial;
-  }, []);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const label = useMemo(() => (theme === "light" ? "Light" : "Dark"), [theme]);
 
@@ -28,7 +29,6 @@ export function ThemeToggle() {
         const next = theme === "light" ? "dark" : "light";
         setTheme(next);
         window.localStorage.setItem("theme", next);
-        document.documentElement.dataset.theme = next;
       }}
     >
       {label}

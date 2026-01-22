@@ -12,7 +12,7 @@ export default function PortfolioPage() {
         <section className="hero">
           <div className="container">
             <div className="hero-panel">
-              <SiteHeader active="portfolio" brand={hero.brand} resumeUrl={person.resumeUrl} />
+              <SiteHeader active="portfolio" brand={hero.brand} />
 
               <div className="hero-inner">
                 <div className="hero-copy">

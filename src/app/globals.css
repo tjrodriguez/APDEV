@@ -8,6 +8,10 @@
   color-scheme: light dark;
 
   --bg: #070824;
+  /* Optional background image (set to url("/assets/img/your-bg.jpg") if desired). */
+  --bg-image: none;
+  --bg-overlay: rgba(7, 8, 36, 0.9);
+  --portrait-frame-bg: var(--bg);
   --surface: rgba(255, 255, 255, 0.06);
   --surface-2: rgba(255, 255, 255, 0.1);
   --text: rgba(255, 255, 255, 0.92);
@@ -42,6 +46,8 @@
 
 :root[data-theme="light"] {
   --bg: #f6f7fb;
+  --bg-overlay: rgba(246, 247, 251, 0.88);
+  --portrait-frame-bg: #ffffff;
   --surface: rgba(0, 0, 0, 0.04);
   --surface-2: rgba(0, 0, 0, 0.06);
   --text: rgba(0, 0, 0, 0.9);
@@ -71,10 +77,15 @@ body {
   font-family: var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   font-size: var(--body);
   line-height: 1.6;
-  background: radial-gradient(1200px 700px at 20% -10%, rgba(255, 43, 43, 0.18), transparent 60%),
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    radial-gradient(1200px 700px at 20% -10%, rgba(255, 43, 43, 0.18), transparent 60%),
     radial-gradient(1000px 600px at 90% 10%, rgba(255, 106, 61, 0.14), transparent 55%),
     radial-gradient(900px 700px at 40% 110%, rgba(255, 43, 43, 0.12), transparent 55%),
-    var(--bg);
+    var(--bg-image);
+  background-size: auto, auto, auto, auto, cover;
+  background-position: 0 0, 0 0, 0 0, 0 0, center;
+  background-repeat: no-repeat;
   color: var(--text);
 }
 
@@ -329,12 +340,12 @@ code {
   width: 18px;
   height: 18px;
   fill: currentColor;
-  color: rgba(255, 255, 255, 0.9);
+  color: color-mix(in srgb, var(--text) 92%, transparent);
 }
 
 .icon-link span {
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
+  color: color-mix(in srgb, var(--text) 92%, transparent);
 }
 
 .hero-cta {
@@ -387,6 +398,14 @@ code {
   width: 100%;
 }
 
+.portrait-frame {
+  background: var(--portrait-frame-bg);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  isolation: isolate;
+}
+
 .hero-media::before {
   content: "";
   position: absolute;
@@ -416,9 +435,7 @@ code {
   max-height: 520px;
   object-fit: cover;
   object-position: 50% 15%;
-  border-radius: 18px;
   filter: saturate(1.1) contrast(1.05);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
   position: relative;
   z-index: 1;
   display: block;
@@ -427,6 +444,8 @@ code {
 
 .section {
   padding: var(--space-6) 0;
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
 }
 
 .section-header h2 {

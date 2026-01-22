@@ -11,7 +11,7 @@ export default function ContactPage() {
         <section className="hero">
           <div className="container">
             <div className="hero-panel">
-              <SiteHeader active="contact" brand={hero.brand} resumeUrl={person.resumeUrl} />
+              <SiteHeader active="contact" brand={hero.brand} />
 
               <div className="hero-inner">
                 <div className="hero-copy">

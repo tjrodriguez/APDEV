@@ -13,7 +13,7 @@ export default function Home() {
         <section className="hero">
           <div className="container">
             <div className="hero-panel">
-              <SiteHeader active="about" brand={hero.brand} resumeUrl={person.resumeUrl} />
+              <SiteHeader active="about" brand={hero.brand} />
 
               <div className="hero-inner">
                 <div className="hero-copy">
@@ -52,14 +52,17 @@ export default function Home() {
                 </div>
 
                 <div className="hero-media" aria-label="Portrait">
-                  <Image
-                    className="hero-portrait"
-                    src={person.portraitUrl || "/assets/img/portrait.svg"}
-                    alt={person.portraitAlt || `${person.name} portrait`}
-                    width={900}
-                    height={1100}
-                    priority
-                  />
+                  <div className="portrait-frame">
+                    <Image
+                      className="hero-portrait"
+                      src={person.portraitUrl || "/assets/img/portrait.svg"}
+                      alt={person.portraitAlt || `${person.name} portrait`}
+                      width={900}
+                      height={1100}
+                      sizes="(min-width: 860px) 420px, 92vw"
+                      priority
+                    />
+                  </div>
                 </div>
               </div>
             </div>

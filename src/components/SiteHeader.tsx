@@ -6,10 +6,9 @@ type ActivePage = "about" | "portfolio" | "contact";
 type SiteHeaderProps = {
   active: ActivePage;
   brand?: string;
-  resumeUrl?: string;
 };
 
-export function SiteHeader({ active, brand, resumeUrl }: SiteHeaderProps) {
+export function SiteHeader({ active, brand }: SiteHeaderProps) {
   return (
     <header className="panel-header" aria-label="Header">
       <Link className="brand" href="/" aria-label="Homepage">
@@ -30,9 +29,6 @@ export function SiteHeader({ active, brand, resumeUrl }: SiteHeaderProps) {
 
       <div className="panel-actions">
         <ThemeToggle />
-        <a className="button button-outline" href={resumeUrl || "#"} target="_blank" rel="noopener">
-          Get Started
-        </a>
       </div>
     </header>
   );

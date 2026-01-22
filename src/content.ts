@@ -45,12 +45,10 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     email: "terrence.rodriguez@urios.edu.ph",
     availability: "Open to internships and junior roles.",
     resumeUrl: "#",
-    portraitUrl: "/assets/img/terrence-rodriguez.jpg",
+    portraitUrl: "/assets/img/terrence-rodriguez.png",
     portraitAlt: "Terrence Rodriguez portrait",
     links: [
       { label: "GitHub", url: "https://github.com/tjrodriguez" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" },
-      { label: "Blog", url: "https://your-site.com" },
     ],
   },
 

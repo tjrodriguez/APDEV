@@ -20,7 +20,7 @@ export default function ContactPage() {
     setStatus("Sending...");
     
     try {
-      const response = await fetch("https://formspree.io/f/xzdgddkg", {
+      const response = await fetch("https://formspree.io/f/mjgrgyvz", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

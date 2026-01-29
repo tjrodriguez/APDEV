@@ -1,9 +1,57 @@
+"use client";
+
 import Link from "next/link";
 import { PORTFOLIO_CONTENT } from "@/content";
 import { SiteHeader } from "@/components/SiteHeader";
+import { useState } from "react";
 
 export default function ContactPage() {
   const { person, hero } = PORTFOLIO_CONTENT;
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("Sending...");
+    
+    try {
+      const response = await fetch("https://formspree.io/f/xzdgddkg", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setStatus("Message sent! I'll get back to you soon.");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => {
+          setShowForm(false);
+          setStatus("");
+        }, 2000);
+      } else {
+        setStatus("Failed to send. Please try again.");
+        setTimeout(() => setStatus(""), 3000);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      setStatus("Failed to send. Please try again.");
+      setTimeout(() => setStatus(""), 3000);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   return (
     <>
@@ -22,12 +70,95 @@ export default function ContactPage() {
                   </p>
 
                   <div className="hero-cta">
-                    <a className="button" href={`mailto:${person.email}`}>
-                      Email Me
-                    </a>
-                    <Link className="button button-ghost" href="/portfolio">
-                      Portfolio
-                    </Link>
+                    {!showForm ? (
+                      <>
+                        <button className="button" onClick={() => setShowForm(true)}>
+                          Email Me
+                        </button>
+                        <Link className="button button-ghost" href="/portfolio">
+                          Portfolio
+                        </Link>
+                      </>
+                    ) : (
+                      <form onSubmit={handleSubmit} style={{ width: "100%", maxWidth: "500px" }}>
+                        <div style={{ marginBottom: "1rem" }}>
+                          <label htmlFor="name" style={{ display: "block", marginBottom: "0.5rem" }}>
+                            Name
+                          </label>
+                          <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "0.75rem",
+                              borderRadius: "0.375rem",
+                              border: "1px solid var(--color-text-muted)",
+                              fontSize: "1rem",
+                            }}
+                          />
+                        </div>
+
+                        <div style={{ marginBottom: "1rem" }}>
+                          <label htmlFor="email" style={{ display: "block", marginBottom: "0.5rem" }}>
+                            Email
+                          </label>
+                          <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "0.75rem",
+                              borderRadius: "0.375rem",
+                              border: "1px solid var(--color-text-muted)",
+                              fontSize: "1rem",
+                            }}
+                          />
+                        </div>
+
+                        <div style={{ marginBottom: "1rem" }}>
+                          <label htmlFor="message" style={{ display: "block", marginBottom: "0.5rem" }}>
+                            Message
+                          </label>
+                          <textarea
+                            id="message"
+                            name="message"
+                            value={formData.message}
+                            onChange={handleChange}
+                            required
+                            rows={5}
+                            style={{
+                              width: "100%",
+                              padding: "0.75rem",
+                              borderRadius: "0.375rem",
+                              border: "1px solid var(--color-text-muted)",
+                              fontSize: "1rem",
+                              resize: "vertical",
+                            }}
+                          />
+                        </div>
+
+                        <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+                          <button type="submit" className="button" disabled={!!status}>
+                            {status || "Send Message"}
+                          </button>
+                          <button
+                            type="button"
+                            className="button button-ghost"
+                            onClick={() => setShowForm(false)}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    )}
                   </div>
 
                   <dl className="meta meta-inline" aria-label="Quick contact info">
